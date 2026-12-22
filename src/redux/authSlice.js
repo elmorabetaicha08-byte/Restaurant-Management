@@ -1,30 +1,22 @@
 import { createSlice } from "@reduxjs/toolkit";
-
 const testUsers = [
   {
     id: 1,
-    name: "Aicha El Morabet",
+    name: "client",
     email: "client@tapresto.com",
     password: "Client123",
     role: "client"
   },
   {
     id: 2,
-    name: "Zainab Chbaiboun",
+    name: "manager",
     email: "manager@tapresto.com",
     password: "Manager123",
     role: "manager"
   },
   {
-    id: 3,
-    name: "Walid Aabout",
-    email: "patron@tapresto.com",
-    password: "Patron123",
-    role: "patron"
-  },
-  {
     id: 4,
-    name: "Mohamed El Faghloumy",
+    name: "employee",
     email: "employee@tapresto.com",
     password: "Employee123",
     role: "employee"
@@ -54,7 +46,7 @@ const authSlice = createSlice({
 
       state.users.push({
         ...action.payload,
-        id: Date.now(),
+        id: state.users.length + 1,
         role: "client"
       });
 
@@ -104,12 +96,5 @@ const authSlice = createSlice({
   }
 });
 
-export const {
-  register,
-  login,
-  logout,
-  updateProfile,
-  clearError
-} = authSlice.actions;
-
+export const {register, login, logout, updateProfile, clearError} = authSlice.actions;
 export default authSlice.reducer;

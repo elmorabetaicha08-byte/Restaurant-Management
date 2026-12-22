@@ -6,7 +6,7 @@ const initialState = {
     {
       id: 1,
       name: "Grilled Salmon",
-      image: "/images/dishes/salmon.jpg",
+      image: "/images/dishes/Grilled Salmon.jpeg",
       price: 145,
       category: "Main Course",
       description: "Fresh salmon with seasonal vegetables.",
@@ -15,7 +15,7 @@ const initialState = {
     {
       id: 2,
       name: "Caesar Salad",
-      image: "/images/dishes/salad.jpg",
+      image: "/images/dishes/Caesar Salad.jpeg",
       price: 75,
       category: "Starter",
       description: "Fresh lettuce, parmesan and Caesar sauce.",
@@ -24,23 +24,44 @@ const initialState = {
     {
       id: 3,
       name: "Chocolate Fondant",
-      image: "/images/dishes/fondant.jpg",
+      image: "/images/dishes/Chocolate Fondant.jpeg",
       price: 65,
       category: "Dessert",
       description: "Warm chocolate cake with a melting center.",
       available: false
+    },
+    {
+      id: 4,
+      name: "Classic Burger",
+      image: "/images/dishes/burger.jpeg",
+      price: 90,
+      category: "Main Course",
+      description: "Delicious burger with fresh ingredients.",
+      available: true
+    },
+    {
+      id: 5,
+      name: "Fresh Drink",
+      image: "/images/dishes/drink.jpeg",
+      price: 30,
+      category: "Drinks",
+      description: "Refreshing fresh drink.",
+      available: true
     }
   ]
 };
 
 const dishSlice = createSlice({
-  name: "dishes",
+  name: "dish",
   initialState,
   reducers: {
     addDish: (state, action) => {
+      const newId =
+        Math.max(...state.dishes.map((dish) => dish.id), 0) + 1;
+
       state.dishes.push({
-        id: Date.now(),
-        ...action.payload
+        ...action.payload,
+        id: newId
       });
     },
 

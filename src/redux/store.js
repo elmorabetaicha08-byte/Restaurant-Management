@@ -10,7 +10,9 @@ import employeeReducer from "./employeeSlice";
 import inventoryReducer from "./inventorySlice";
 import tableReducer from "./tableSlice";
 import paymentReducer from "./paymentSlice";
+
 import loggerMiddleware from "./loggerMiddleware";
+
 const store = configureStore({
   reducer: {
     auth: authReducer,
@@ -23,7 +25,9 @@ const store = configureStore({
     tables: tableReducer,
     payments: paymentReducer
   },
-  middleware: getDefaultMiddleware =>getDefaultMiddleware().concat(loggerMiddleware)
+
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(loggerMiddleware)
 });
 
 export default store;

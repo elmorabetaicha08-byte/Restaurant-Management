@@ -1,4 +1,3 @@
-
 export default function StatCard({ title, value, icon, description, color }) {
   return (
     <div className="stat-card">
@@ -8,7 +7,6 @@ export default function StatCard({ title, value, icon, description, color }) {
           {icon}
         </div>
       </div>
-
       <h2>{value}</h2>
       <p>{description}</p>
     </div>

@@ -1,7 +1,6 @@
-
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
-
+import "./assets/styles/App.css";
 import AppLayout from "./components/AppLayout";
 import ClientDashboard from "./pages/ClientDashboard";
 
