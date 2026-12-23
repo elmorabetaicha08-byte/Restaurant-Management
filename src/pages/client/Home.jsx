@@ -1,167 +1,66 @@
-
-import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { FiCalendar, FiCreditCard, FiArrowRight, FiClock } from "react-icons/fi";
-
-const dishImages = {
-  "Grilled Salmon": "/images/dishes/Grilled Salmon.jpeg",
-  "Caesar Salad": "/images/dishes/Caesar Salad.jpeg",
-  "Chocolate Fondant": "/images/dishes/Chocolate Fondant.jpeg"
-};
-
-export default function ClientDashboard() {
-  const user = useSelector(state => state.auth.user);
-  const reservations = useSelector(state => state.reservations.reservations || []);
-  const payments = useSelector(state => state.payments.payments || []);
-  const dishes = useSelector(state => state.dishes.dishes || []);
-
-  const myReservations = reservations.filter(
-    r => r.customerEmail === user?.email
-  );
-
-  const myPayments = payments.filter(
-    p => p.customerEmail === user?.email
-  );
-
-  const availableDishes = dishes.filter(
-    dish => dish.available === true || dish.available === "true"
-  );
-
-  const recentReservations = [...myReservations]
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
-    .slice(0, 3);
-
-  const recentPayments = [...myPayments].slice(0, 3);
-
+export default function Home() {
   return (
     <>
       <style>{`
         .client-home{color:#263d32}
-        .client-hero{min-height:260px;padding:38px;border-radius:18px;background:linear-gradient(90deg,#102f29ed,#102f2940),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400') center/cover;display:flex;align-items:center;color:white;margin-bottom:25px}
-        .client-hero h1{font:42px Georgia;margin:12px 0}
-        .client-hero p{color:#eee5d8}
-        .client-button{display:inline-flex;align-items:center;gap:9px;background:#d49a62;color:#172c25;text-decoration:none;padding:13px 20px;border-radius:9px;margin-top:12px;font-weight:bold}
-        .client-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-bottom:27px}
-        .client-stat{background:#fffdf9;border:1px solid #eee8df;border-radius:13px;padding:20px}
-        .client-stat small{color:#8d8a80}
-        .client-stat h2{font:30px Georgia;margin:10px 0 0;color:#173f35}
-        .client-section{margin:28px 0}
-        .client-section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}
-        .client-section-title h2{font:25px Georgia;margin:0}
-        .client-link{color:#2e6f73;text-decoration:none;font-size:13px}
-        .client-list{background:#fffdf9;border:1px solid #eee8df;border-radius:13px;overflow:hidden}
-        .client-row{padding:16px 19px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #f0ece5}
-        .client-row:last-child{border-bottom:0}
-        .client-muted{color:#89877e;font-size:12px;margin-top:5px}
-        .client-status{font-size:11px;padding:6px 10px;border-radius:20px;background:#f5eddd;color:#a47a36}
-        .client-status.Paid,.client-status.Confirmed{background:#e7efe7;color:#26734d}
-        .client-dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
-        .client-dish{background:#fffdf9;border:1px solid #eee8df;border-radius:13px;overflow:hidden}
-        .client-dish img{width:100%;height:155px;object-fit:cover}
-        .client-dish-info{padding:14px}
-        .client-dish-info h3{font:19px Georgia;margin:0 0 8px}
-        .client-price{color:#b66c36;font-weight:bold}
-        .client-empty{padding:22px;text-align:center;color:#89877e;font-size:13px}
-        @media(max-width:600px){.client-hero{padding:25px;min-height:220px}.client-hero h1{font-size:30px}.client-row{align-items:flex-start}}
+        .home-hero{min-height:470px;border-radius:20px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1500") center/cover;display:flex;align-items:center;padding:55px;color:white}
+        .home-hero span{color:#d9bd88;letter-spacing:3px;font-size:11px}
+        .home-hero h1{color:#ffffff;font:55px Georgia;max-width:600px;line-height:1.15;margin:18px 0}
+        .home-hero p{max-width:470px;color:#eee5d8;line-height:1.8;font-size:14px}
+        .home-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:25px}
+        .home-buttons a{padding:14px 22px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold}
+        .home-primary{background:#e8d8b9;color:#173f35}
+        .home-secondary{border:1px solid white;color:white}
+        .home-section{text-align:center;padding:55px 10px}
+        .home-section h2{font:34px Georgia;color:#173f35}
+        .home-section p{color:#85877e;line-height:1.8;font-size:14px}
+        .home-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
+        .home-card{background:#fffdf9;border:1px solid #eee8df;border-radius:14px;padding:25px;text-align:left}
+        .home-card h3{font:22px Georgia;color:#173f35}
+        .home-card p{font-size:13px}
+        .home-card a{color:#c6601f;text-decoration:none;font-size:13px;font-weight:bold}
+        @media(max-width:600px){.home-hero{padding:28px;min-height:370px}.home-hero h1{font-size:37px}}
       `}</style>
 
       <div className="client-home">
-        <section className="client-hero">
+        <section className="home-hero">
           <div>
             <span>WELCOME TO TAPRESTO</span>
-            <h1>Welcome, {user?.name || "Guest"}!</h1>
-            <p>Discover our menu and enjoy a wonderful dining experience.</p>
-            <Link to="/reservations" className="client-button">
-              <FiCalendar /> Reserve a table
-            </Link>
+            <h1>Discover the art of dining.</h1>
+            <p>
+              Enjoy delicious dishes, reserve your table and experience
+              exceptional hospitality with TapResto.
+            </p>
+            <div className="home-buttons">
+              <Link className="home-primary" to="/menu">Explore Menu</Link>
+              <Link className="home-secondary" to="/reservations">Book a Table</Link>
+            </div>
           </div>
         </section>
 
-        <section className="client-stats">
-          <div className="client-stat">
-            <small>MY RESERVATIONS</small>
-            <h2>{myReservations.length}</h2>
-          </div>
-          <div className="client-stat">
-            <small>MY PAYMENTS</small>
-            <h2>{myPayments.length}</h2>
-          </div>
-          <div className="client-stat">
-            <small>AVAILABLE DISHES</small>
-            <h2>{availableDishes.length}</h2>
-          </div>
-        </section>
+        <section className="home-section">
+          <h2>An experience made for you</h2>
+          <p>Everything you need for a wonderful restaurant experience.</p>
 
-        <section className="client-section">
-          <div className="client-section-title">
-            <h2>My Reservations</h2>
-            <Link to="/reservations" className="client-link">View all <FiArrowRight /></Link>
-          </div>
+          <div className="home-cards">
+            <article className="home-card">
+              <h3>Our Menu</h3>
+              <p>Discover our selection of delicious dishes.</p>
+              <Link to="/menu">Discover dishes →</Link>
+            </article>
 
-          <div className="client-list">
-            {recentReservations.length > 0 ? recentReservations.map(r => (
-              <div className="client-row" key={r.id}>
-                <div>
-                  <strong><FiCalendar /> {r.date}</strong>
-                  <div className="client-muted">
-                    {r.time} · {r.guests} guests · Table {r.table}
-                  </div>
-                </div>
-                <span className={`client-status ${r.status}`}>{r.status}</span>
-              </div>
-            )) : <div className="client-empty">You have no reservations yet.</div>}
-          </div>
-        </section>
+            <article className="home-card">
+              <h3>Reservations</h3>
+              <p>Choose your date and reserve your favorite table.</p>
+              <Link to="/reservations">Book now →</Link>
+            </article>
 
-        <section className="client-section">
-          <div className="client-section-title">
-            <h2>My Payments</h2>
-            <Link to="/payments" className="client-link">View all <FiArrowRight /></Link>
-          </div>
-
-          <div className="client-list">
-            {recentPayments.length > 0 ? recentPayments.map(p => (
-              <div className="client-row" key={p.id}>
-                <div>
-                  <strong><FiCreditCard /> Order #{p.order}</strong>
-                  <div className="client-muted">
-                    {p.date} · {p.method}
-                  </div>
-                </div>
-                <div>
-                  <strong>{Number(p.amount || 0).toLocaleString()} DH</strong>
-                  <div className="client-muted">{p.status}</div>
-                </div>
-              </div>
-            )) : <div className="client-empty">You have no payments yet.</div>}
-          </div>
-        </section>
-
-        <section className="client-section">
-          <div className="client-section-title">
-            <h2>Our Available Dishes</h2>
-            <Link to="/dishes" className="client-link">View menu <FiArrowRight /></Link>
-          </div>
-
-          <div className="client-dishes">
-            {availableDishes.slice(0, 6).map(dish => (
-              <article className="client-dish" key={dish.id}>
-                <img
-                  src={dishImages[dish.name] || dish.image || "/images/dishes/Grilled Salmon.jpeg"}
-                  alt={dish.name}
-                />
-                <div className="client-dish-info">
-                  <h3>{dish.name}</h3>
-                  <p className="client-muted">{dish.description}</p>
-                  <span className="client-price">
-                    {Number(dish.price || 0).toLocaleString()} DH
-                  </span>
-                </div>
-              </article>
-            ))}
-            {availableDishes.length === 0 && (
-              <div className="client-empty">No dishes are currently available.</div>
-            )}
+            <article className="home-card">
+              <h3>My Orders</h3>
+              <p>Follow your orders and check their status.</p>
+              <Link to="/orders">View my orders →</Link>
+            </article>
           </div>
         </section>
       </div>

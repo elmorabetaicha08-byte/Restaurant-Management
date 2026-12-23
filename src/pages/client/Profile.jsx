@@ -1,63 +1,88 @@
 
+import { useState } from "react";
 import { useSelector } from "react-redux";
-import { FiUser, FiMail, FiShield, FiPhone } from "react-icons/fi";
 
 export default function Profile() {
-  const user = useSelector(state => state.auth.user);
+  const user = useSelector((state) => state.auth.user);
 
-  const name = user?.name || user?.username || "Administrator";
-  const email = user?.email || "admin@tapresto.com";
-  const role = user?.role || "Administrator";
+  const [form, setForm] = useState({
+    name: user?.name || "",
+    email: user?.email || "",
+    phone: user?.phone || "",
+    address: user?.address || ""
+  });
+
+  const [success, setSuccess] = useState(false);
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+    setSuccess(false);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSuccess(true);
+  };
 
   return (
     <>
       <style>{`
         .profile-page{color:#263d32}
-        .profile-hero{height:220px;border-radius:18px;background:linear-gradient(90deg,#173f35ed,#173f3540),url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400') center/cover;display:flex;align-items:center;padding:35px;color:white;margin-bottom:28px}
-        .profile-hero h1{font:40px Georgia;margin:0 0 10px}
-        .profile-hero p{margin:0;color:#eee5d8}
-        .profile-card{background:#fffdf9;border:1px solid #eee8df;border-radius:16px;padding:30px;max-width:750px}
-        .profile-cover{height:130px;background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000') center/cover;border-radius:12px}
-        .profile-avatar{width:90px;height:90px;border-radius:50%;background:#e9ddc8;border:5px solid #fffdf9;display:grid;place-items:center;color:#173f35;font:37px Georgia;margin:-45px 0 15px 25px}
-        .profile-name{font:28px Georgia;margin:0 0 6px}
-        .profile-role{color:#a17b43;font-size:12px}
-        .profile-details{margin-top:28px;border-top:1px solid #eee8df;padding-top:15px}
-        .profile-row{display:flex;align-items:center;gap:15px;padding:17px 0;border-bottom:1px solid #f0ece5}
-        .profile-icon{width:40px;height:40px;border-radius:10px;background:#edf0e9;color:#173f35;display:grid;place-items:center}
-        .profile-row small{display:block;color:#929087;font-size:11px;margin-bottom:5px}
-        .profile-row strong{font-size:13px;font-weight:500}
+        .profile-hero{padding:40px;border-radius:17px;background:linear-gradient(90deg,#102e26ed,#102e2640),url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1300") center/cover;color:white}
+        .profile-hero span{color:#d9bd88;letter-spacing:3px;font-size:11px}
+        .profile-hero h1{color:#ffffff;font:42px Georgia}
+        .profile-card{max-width:650px;margin:30px auto;background:#fffdf9;border:1px solid #eee8df;border-radius:15px;padding:30px}
+        .profile-avatar{width:75px;height:75px;border-radius:50%;background:#173f35;color:#e8d8b9;display:grid;place-items:center;font:30px Georgia;margin-bottom:18px}
+        .profile-card h2{font:27px Georgia;color:#173f35}
+        .profile-field{margin:16px 0}
+        .profile-field label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px}
+        .profile-field input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #e5dfd5;border-radius:8px;font-size:13px}
+        .profile-card button{background:#173f35;color:white;border:0;border-radius:8px;padding:14px 22px;cursor:pointer}
+        .profile-success{background:#e8f4eb;color:#24613b;padding:12px;border-radius:8px;font-size:13px}
       `}</style>
 
       <div className="profile-page">
         <section className="profile-hero">
-          <div><h1>My Profile</h1><p>Manage your account information.</p></div>
+          <span>YOUR PERSONAL SPACE</span>
+          <h1>My Profile</h1>
+          <p>Manage your personal information.</p>
         </section>
 
-        <div className="profile-card">
-          <div className="profile-cover"></div>
-          <div className="profile-avatar">{name.charAt(0).toUpperCase()}</div>
-          <h2 className="profile-name">{name}</h2>
-          <span className="profile-role">{role}</span>
-
-          <div className="profile-details">
-            <div className="profile-row">
-              <div className="profile-icon"><FiUser /></div>
-              <div><small>FULL NAME</small><strong>{name}</strong></div>
-            </div>
-            <div className="profile-row">
-              <div className="profile-icon"><FiMail /></div>
-              <div><small>EMAIL ADDRESS</small><strong>{email}</strong></div>
-            </div>
-            <div className="profile-row">
-              <div className="profile-icon"><FiShield /></div>
-              <div><small>ACCOUNT ROLE</small><strong>{role}</strong></div>
-            </div>
-            <div className="profile-row">
-              <div className="profile-icon"><FiPhone /></div>
-              <div><small>PHONE</small><strong>{user?.phone || "Not provided"}</strong></div>
-            </div>
+        <form className="profile-card" onSubmit={handleSubmit}>
+          <div className="profile-avatar">
+            {form.name ? form.name.charAt(0).toUpperCase() : "U"}
           </div>
-        </div>
+
+          <h2>Personal Information</h2>
+
+          {success && (
+            <p className="profile-success">
+              Your changes are displayed in this form.
+            </p>
+          )}
+
+          <div className="profile-field">
+            <label>Full Name</label>
+            <input name="name" value={form.name} onChange={handleChange} required />
+          </div>
+
+          <div className="profile-field">
+            <label>Email</label>
+            <input type="email" name="email" value={form.email} onChange={handleChange} required />
+          </div>
+
+          <div className="profile-field">
+            <label>Phone</label>
+            <input name="phone" value={form.phone} onChange={handleChange} />
+          </div>
+
+          <div className="profile-field">
+            <label>Address</label>
+            <input name="address" value={form.address} onChange={handleChange} />
+          </div>
+
+          <button type="submit">Save Changes</button>
+        </form>
       </div>
     </>
   );

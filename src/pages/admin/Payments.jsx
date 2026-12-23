@@ -1,12 +1,10 @@
-
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   addPayment,
   updatePayment,
   deletePayment
 } from "../../redux/paymentSlice";
-
 function Payments() {
   const dispatch = useDispatch();
 

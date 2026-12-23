@@ -12,6 +12,7 @@ export const ROLE_LABELS = {
 };
 
 export const PERMISSIONS = {
+  home: ["client"],
   dashboard: ["manager", "employee"],
   dishes: ["manager", "employee", "client"],
   reservations: ["manager", "employee", "client"],
