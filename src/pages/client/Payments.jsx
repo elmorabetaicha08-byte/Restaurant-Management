@@ -2,7 +2,7 @@
 import { useSelector } from "react-redux";
 import {
   FiCreditCard, FiCheckCircle, FiClock, FiXCircle,
-  FiArrowUpRight, FiCalendar, FiTrendingUp, FiDollarSign
+  FiCalendar, FiTrendingUp, FiDollarSign
 } from "react-icons/fi";
 
 export default function Payments() {

@@ -1,24 +1,39 @@
+
 import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
 import {
   FiHome, FiGrid, FiCoffee, FiCalendar, FiShoppingBag, FiUsers,
   FiUserCheck, FiPackage, FiMonitor, FiCreditCard,
-  FiInfo, FiLogOut, FiUser
+  FiInfo, FiLogOut, FiUser, FiShoppingCart,
+  FiClipboard, FiMessageSquare, FiPhone
 } from "react-icons/fi";
+
 import { PERMISSIONS, ROLE_LABELS } from "../../utils/roles";
 
 const allLinks = [
   { to: "/home", label: "Home", icon: <FiHome />, permission: "home" },
-  { to: "/", label: "Dashboard", icon: <FiGrid />, permission: "dashboard" },
+  { to: "/dashboard", label: "Dashboard", icon: <FiGrid />, permission: "dashboard" },
   { to: "/about", label: "About TapResto", icon: <FiInfo />, permission: "about" },
+
   { to: "/dishes", label: "Menu & Dishes", icon: <FiCoffee />, permission: "dishes" },
+  { to: "/menu", label: "Menu", icon: <FiCoffee />, permission: "menu" },
+  { to: "/cart", label: "My Cart", icon: <FiShoppingCart />, permission: "cart" },
+
   { to: "/reservations", label: "Reservations", icon: <FiCalendar />, permission: "reservations" },
   { to: "/orders", label: "Orders", icon: <FiShoppingBag />, permission: "orders" },
+
   { to: "/customers", label: "Customers", icon: <FiUsers />, permission: "customers" },
   { to: "/employees", label: "Employees", icon: <FiUserCheck />, permission: "employees" },
   { to: "/inventory", label: "Inventory", icon: <FiPackage />, permission: "inventory" },
   { to: "/tables", label: "Restaurant Tables", icon: <FiMonitor />, permission: "tables" },
+
   { to: "/payments", label: "Payments", icon: <FiCreditCard />, permission: "payments" },
+  { to: "/reviews", label: "Reviews", icon: <FiMessageSquare />, permission: "reviews" },
+  { to: "/contact", label: "Contact", icon: <FiPhone />, permission: "contact" },
+
+  { to: "/employee-dashboard", label: "My Dashboard", icon: <FiGrid />, permission: "employeeDashboard" },
+  { to: "/tasks", label: "My Tasks", icon: <FiClipboard />, permission: "tasks" },
+
   { to: "/profile", label: "My Profile", icon: <FiUser />, permission: "profile" }
 ];
 
@@ -29,12 +44,12 @@ export default function Sidebar() {
   const links = allLinks
     .filter(link => PERMISSIONS[link.permission]?.includes(role))
     .map(link => {
-      if (role === "client" && link.permission === "dishes") {
-        return { ...link, to: "/menu" };
-      }
-
       if (role === "client" && link.permission === "reservations") {
         return { ...link, label: "My Reservations" };
+      }
+
+      if (role === "client" && link.permission === "orders") {
+        return { ...link, label: "My Orders" };
       }
 
       if (role === "client" && link.permission === "payments") {
@@ -194,7 +209,11 @@ export default function Sidebar() {
 
         <nav className="tap-nav">
           {links.map(link => (
-            <NavLink key={link.to} to={link.to} end={link.to === "/"}>
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/home" || link.to === "/dashboard"}
+            >
               {link.icon}
               <span>{link.label}</span>
             </NavLink>

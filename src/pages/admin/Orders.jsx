@@ -1,5 +1,4 @@
-
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   addOrder,
@@ -31,8 +30,8 @@ function Orders() {
 
   const filteredOrders = orders.filter((order) => {
     const searchMatch =
-      order.number.toLowerCase().includes(search.toLowerCase()) ||
-      order.customer.toLowerCase().includes(search.toLowerCase());
+      (order.number || "").toLowerCase().includes(search.toLowerCase()) ||
+      (order.customer || "").toLowerCase().includes(search.toLowerCase());
 
     const statusMatch =
       filterStatus === "All" || order.status === filterStatus;
@@ -42,7 +41,7 @@ function Orders() {
 
   const totalRevenue = orders
     .filter((order) => order.status === "Completed")
-    .reduce((total, order) => total + Number(order.total), 0);
+    .reduce((total, order) => total + Number(order.total || 0), 0);
 
   const preparingOrders = orders.filter(
     (order) => order.status === "Preparing"
@@ -54,27 +53,35 @@ function Orders() {
 
   const openAddForm = () => {
     setEditingOrder(null);
-    setForm(emptyForm);
+    setForm({
+      ...emptyForm,
+      dishes: []
+    });
     setShowForm(true);
   };
 
   const openEditForm = (order) => {
     setEditingOrder(order);
+
     setForm({
       customer: order.customer,
-      dishes: [...order.dishes],
+      dishes: [...(order.dishes || [])],
       quantity: order.quantity,
       total: order.total,
       status: order.status,
       date: order.date
     });
+
     setShowForm(true);
   };
 
   const closeForm = () => {
     setShowForm(false);
     setEditingOrder(null);
-    setForm(emptyForm);
+    setForm({
+      ...emptyForm,
+      dishes: []
+    });
   };
 
   const handleChange = (e) => {
@@ -136,25 +143,22 @@ function Orders() {
   };
 
   const handleDelete = () => {
+    if (!orderToDelete) return;
+
     dispatch(deleteOrder(orderToDelete.id));
     setOrderToDelete(null);
   };
 
-  const getStatusClass = (status) => {
-    if (status === "Completed") return "completed";
-    if (status === "Preparing") return "preparing";
-    if (status === "Cancelled") return "cancelled";
-    return "pending";
-  };
 
   return (
     <div className="orders-page">
+
       <style>{`
         .orders-page {
           min-height: 100vh;
           padding: 30px;
-          background: #f7f5f0;
-          color: #0a0f14;
+          background: #F7F5F0;
+          color: #172521;
           font-family: 'DM Sans', sans-serif;
         }
 
@@ -163,77 +167,103 @@ function Orders() {
           justify-content: space-between;
           align-items: center;
           gap: 20px;
+          padding: 38px;
           margin-bottom: 28px;
+          border-radius: 18px;
+          background:
+            linear-gradient(90deg, rgba(10,35,29,.96), rgba(15,61,62,.78)),
+            url('/images/restaurant/interior.png') center/cover;
+          color: white;
         }
 
         .orders-header h1 {
-          margin: 0 0 8px;
+          margin: 0 0 10px;
           font-family: 'Playfair Display', serif;
-          font-size: 32px;
-          color: #0f3d3e;
+          font-size: 35px;
+          font-weight: 600;
+          color: white;
         }
 
         .orders-header p {
           margin: 0;
-          color: #777;
+          color: #d4e1dc;
           font-size: 14px;
         }
 
         .orders-add-btn {
-          background: #0f3d3e;
+          background: #C6601F;
           color: white;
           border: none;
           border-radius: 9px;
-          padding: 13px 19px;
+          padding: 14px 21px;
           cursor: pointer;
           font-weight: 600;
+          transition: .25s;
+          white-space: nowrap;
         }
 
         .orders-add-btn:hover {
-          background: #2e6f73;
+          background: #a94d17;
+          transform: translateY(-2px);
         }
 
         .orders-stats {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
           gap: 18px;
-          margin-bottom: 25px;
+          margin-bottom: 28px;
         }
 
         .orders-stat {
           background: white;
-          border: 1px solid #eee8df;
-          border-radius: 13px;
-          padding: 20px;
-          box-shadow: 0 4px 15px rgba(10, 15, 20, 0.03);
+          border: 1px solid #ebe5dc;
+          border-radius: 14px;
+          padding: 23px;
+          box-shadow: 0 5px 18px rgba(10,15,20,.035);
+          transition: .25s;
+        }
+
+        .orders-stat:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 9px 22px rgba(10,15,20,.07);
         }
 
         .orders-stat span {
           display: block;
-          color: #888;
-          font-size: 13px;
-          margin-bottom: 10px;
+          color: #89918d;
+          font-size: 12px;
+          font-weight: 600;
+          margin-bottom: 13px;
+          text-transform: uppercase;
+          letter-spacing: .5px;
         }
 
         .orders-stat strong {
-          font-size: 25px;
-          color: #0f3d3e;
+          font-family: 'Playfair Display', serif;
+          font-size: 27px;
+          color: #0F3D3E;
         }
 
         .orders-toolbar {
           display: flex;
-          gap: 12px;
+          gap: 13px;
           margin-bottom: 20px;
+          padding: 17px;
+          background: white;
+          border: 1px solid #ebe5dc;
+          border-radius: 13px;
         }
 
         .orders-search,
         .orders-filter {
-          background: white;
-          border: 1px solid #e5ded4;
+          background: #FAF9F6;
+          border: 1px solid #e8e3da;
           border-radius: 9px;
-          padding: 12px 14px;
+          padding: 13px 15px;
           outline: none;
-          font-size: 14px;
+          font-size: 13px;
+          color: #263d35;
+          transition: .2s;
         }
 
         .orders-search {
@@ -244,16 +274,17 @@ function Orders() {
         .orders-filter:focus,
         .orders-form input:focus,
         .orders-form select:focus {
-          border-color: #2e6f73;
-          box-shadow: 0 0 0 3px rgba(46, 111, 115, 0.1);
+          border-color: #2E6F73;
+          box-shadow: 0 0 0 3px rgba(46,111,115,.1);
+          background: white;
         }
 
         .orders-table-container {
           background: white;
-          border: 1px solid #eee8df;
-          border-radius: 13px;
+          border: 1px solid #ebe5dc;
+          border-radius: 15px;
           overflow-x: auto;
-          box-shadow: 0 4px 15px rgba(10, 15, 20, 0.03);
+          box-shadow: 0 5px 20px rgba(10,15,20,.035);
         }
 
         .orders-table {
@@ -263,20 +294,30 @@ function Orders() {
         }
 
         .orders-table th {
-          background: #f1eee8;
-          color: #52605d;
-          font-size: 12px;
+          background: #173F35;
+          color: #f5f1e9;
+          font-size: 11px;
           text-align: left;
-          padding: 16px;
+          padding: 17px 16px;
           text-transform: uppercase;
-          letter-spacing: 0.5px;
+          letter-spacing: .7px;
+          font-weight: 600;
         }
 
         .orders-table td {
-          padding: 16px;
+          padding: 18px 16px;
           border-bottom: 1px solid #f0ece6;
           font-size: 13px;
+          color: #52605a;
           vertical-align: middle;
+        }
+
+        .orders-table tbody tr {
+          transition: .2s;
+        }
+
+        .orders-table tbody tr:hover {
+          background: #faf9f5;
         }
 
         .orders-table tr:last-child td {
@@ -284,19 +325,19 @@ function Orders() {
         }
 
         .order-number {
-          color: #0f3d3e;
+          color: #0F3D3E !important;
           font-weight: 700;
         }
 
         .order-dishes {
-          color: #777;
+          color: #7b8580;
           max-width: 190px;
-          line-height: 1.6;
+          line-height: 1.7;
         }
 
         .order-status {
           display: inline-block;
-          padding: 6px 10px;
+          padding: 7px 11px;
           border-radius: 20px;
           font-size: 11px;
           font-weight: 700;
@@ -323,12 +364,14 @@ function Orders() {
         }
 
         .order-status-select {
-          border: 1px solid #e5ded4;
-          border-radius: 7px;
-          padding: 7px;
-          background: white;
+          border: 1px solid #e8e3da;
+          border-radius: 8px;
+          padding: 8px;
+          background: #FAF9F6;
+          color: #40534c;
           font-size: 12px;
           outline: none;
+          cursor: pointer;
         }
 
         .orders-actions {
@@ -340,15 +383,20 @@ function Orders() {
         .orders-delete {
           border: none;
           border-radius: 7px;
-          padding: 8px 10px;
+          padding: 9px 12px;
           cursor: pointer;
           font-size: 12px;
           font-weight: 600;
+          transition: .2s;
         }
 
         .orders-edit {
           background: #e8f0ef;
-          color: #0f3d3e;
+          color: #0F3D3E;
+        }
+
+        .orders-edit:hover {
+          background: #d4e5e1;
         }
 
         .orders-delete {
@@ -356,16 +404,21 @@ function Orders() {
           color: #b74332;
         }
 
+        .orders-delete:hover {
+          background: #f5d6d0;
+        }
+
         .orders-empty {
           text-align: center;
-          padding: 35px;
-          color: #888;
+          padding: 40px !important;
+          color: #929a95 !important;
         }
 
         .orders-overlay {
           position: fixed;
           inset: 0;
-          background: rgba(10, 15, 20, 0.55);
+          background: rgba(8,24,20,.68);
+          backdrop-filter: blur(4px);
           display: flex;
           justify-content: center;
           align-items: center;
@@ -377,29 +430,42 @@ function Orders() {
           background: white;
           width: 100%;
           max-width: 500px;
-          border-radius: 15px;
-          padding: 28px;
+          border-radius: 17px;
+          padding: 30px;
           max-height: 90vh;
           overflow-y: auto;
+          box-shadow: 0 20px 60px rgba(0,0,0,.2);
+          animation: orderModal .25s ease;
+        }
+
+        @keyframes orderModal {
+          from {
+            opacity: 0;
+            transform: translateY(15px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
 
         .orders-modal h2 {
-          margin: 0 0 22px;
-          color: #0f3d3e;
+          margin: 0 0 24px;
+          color: #0F3D3E;
           font-family: 'Playfair Display', serif;
-          font-size: 25px;
+          font-size: 26px;
         }
 
         .orders-form {
           display: grid;
-          gap: 14px;
+          gap: 16px;
         }
 
         .orders-form label {
           display: grid;
-          gap: 7px;
+          gap: 8px;
           font-size: 13px;
-          color: #485451;
+          color: #40534c;
           font-weight: 600;
         }
 
@@ -407,20 +473,21 @@ function Orders() {
         .orders-form select {
           width: 100%;
           box-sizing: border-box;
-          padding: 12px;
+          padding: 13px;
           border: 1px solid #e5ded4;
           border-radius: 8px;
           outline: none;
-          font-size: 14px;
-          background: white;
+          font-size: 13px;
+          color: #263d35;
+          background: #FAF9F6;
         }
 
         .orders-form select[multiple] {
-          min-height: 110px;
+          min-height: 120px;
         }
 
         .orders-help {
-          color: #888;
+          color: #929a95;
           font-size: 11px;
           font-weight: 400;
         }
@@ -429,16 +496,17 @@ function Orders() {
           display: flex;
           justify-content: flex-end;
           gap: 10px;
-          margin-top: 10px;
+          margin-top: 12px;
         }
 
         .orders-cancel,
         .orders-save {
           border: none;
           border-radius: 8px;
-          padding: 11px 17px;
+          padding: 12px 19px;
           cursor: pointer;
           font-weight: 600;
+          transition: .2s;
         }
 
         .orders-cancel {
@@ -446,9 +514,17 @@ function Orders() {
           color: #444;
         }
 
+        .orders-cancel:hover {
+          background: #ded9d1;
+        }
+
         .orders-save {
-          background: #0f3d3e;
+          background: #0F3D3E;
           color: white;
+        }
+
+        .orders-save:hover {
+          background: #2E6F73;
         }
 
         .orders-delete-modal {
@@ -459,7 +535,8 @@ function Orders() {
         .orders-delete-modal p {
           color: #777;
           font-size: 14px;
-          line-height: 1.6;
+          line-height: 1.7;
+          margin-bottom: 25px;
         }
 
         @media (max-width: 900px) {
@@ -470,12 +547,17 @@ function Orders() {
 
         @media (max-width: 700px) {
           .orders-page {
-            padding: 18px;
+            padding: 17px;
           }
 
           .orders-header {
             align-items: flex-start;
             flex-direction: column;
+            padding: 27px;
+          }
+
+          .orders-header h1 {
+            font-size: 29px;
           }
 
           .orders-stats {
@@ -490,7 +572,7 @@ function Orders() {
 
       <div className="orders-header">
         <div>
-          <h1>Orders</h1>
+          <h1>Orders Management</h1>
           <p>Manage customer orders and track their progress.</p>
         </div>
 
@@ -564,12 +646,19 @@ function Orders() {
                 <tr key={order.id}>
                   <td className="order-number">{order.number}</td>
                   <td>{order.customer}</td>
+
                   <td className="order-dishes">
-                    {order.dishes.join(", ")}
+                    {(order.dishes || []).join(", ")}
                   </td>
+
                   <td>{order.quantity}</td>
-                  <td>{Number(order.total).toLocaleString("fr-FR")} DH</td>
+
+                  <td>
+                    {Number(order.total || 0).toLocaleString("fr-FR")} DH
+                  </td>
+
                   <td>{order.date}</td>
+
                   <td>
                     <select
                       className="order-status-select"
@@ -584,6 +673,7 @@ function Orders() {
                       <option value="Cancelled">Cancelled</option>
                     </select>
                   </td>
+
                   <td>
                     <div className="orders-actions">
                       <button
@@ -646,6 +736,7 @@ function Orders() {
                     </option>
                   ))}
                 </select>
+
                 <span className="orders-help">
                   Hold Ctrl to select multiple dishes.
                 </span>

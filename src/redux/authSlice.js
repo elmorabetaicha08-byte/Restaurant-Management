@@ -1,4 +1,6 @@
+
 import { createSlice } from "@reduxjs/toolkit";
+
 const testUsers = [
   {
     id: 1,
@@ -33,6 +35,7 @@ const initialState = {
 const authSlice = createSlice({
   name: "auth",
   initialState,
+
   reducers: {
     register: (state, action) => {
       const exists = state.users.find(
@@ -65,6 +68,7 @@ const authSlice = createSlice({
           id: user.id,
           name: user.name,
           email: user.email,
+          phone: user.phone || "",
           role: user.role
         };
 
@@ -87,6 +91,17 @@ const authSlice = createSlice({
           ...state.user,
           ...action.payload
         };
+
+        const index = state.users.findIndex(
+          user => user.id === state.user.id
+        );
+
+        if (index !== -1) {
+          state.users[index] = {
+            ...state.users[index],
+            ...action.payload
+          };
+        }
       }
     },
 
@@ -96,5 +111,12 @@ const authSlice = createSlice({
   }
 });
 
-export const {register, login, logout, updateProfile, clearError} = authSlice.actions;
+export const {
+  register,
+  login,
+  logout,
+  updateProfile,
+  clearError
+} = authSlice.actions;
+
 export default authSlice.reducer;

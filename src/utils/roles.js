@@ -1,27 +1,32 @@
-
-export const ROLES = {
-  MANAGER: "manager",
-  EMPLOYEE: "employee",
-  CLIENT: "client"
-};
-
 export const ROLE_LABELS = {
   manager: "Manager",
-  employee: "Employé",
-  client: "Client"
+  client: "Client",
+  employee: "Employee"
 };
 
 export const PERMISSIONS = {
   home: ["client"],
-  dashboard: ["manager", "employee"],
-  dishes: ["manager", "employee", "client"],
-  reservations: ["manager", "employee", "client"],
-  orders: ["manager", "employee"],
+  dashboard: ["manager"],
+  about: ["client"],
+
+  dishes: ["manager"],
+  menu: ["client"],
+  cart: ["client"],
+
+  reservations: ["manager", "client", "employee"],
+  orders: ["manager", "client", "employee"],
+
   customers: ["manager"],
   employees: ["manager"],
-  inventory: ["manager", "employee"],
-  tables: ["manager", "employee"],
+  inventory: ["manager"],
+  tables: ["manager"],
+
   payments: ["manager", "client"],
-  profile: ["manager", "employee", "client"],
-  about: ["manager", "employee", "client"]
+  reviews: ["client"],
+  contact: ["client"],
+
+  employeeDashboard: ["employee"],
+  tasks: ["employee"],
+
+  profile: ["manager", "client", "employee"]
 };

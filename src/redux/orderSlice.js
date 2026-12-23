@@ -32,8 +32,8 @@ const orderSlice = createSlice({
   reducers: {
     addOrder: (state, action) => {
       state.orders.push({
-        id: Date.now(),
-        number: `ORD-${Date.now()}`,
+        id: state.orders.length + 1,
+        number: `ORD-${String(state.orders.length + 1).padStart(3, "0")}`,
         ...action.payload
       });
     },
